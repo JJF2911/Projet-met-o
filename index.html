@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyView — Application Météo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fond animé -->
+  <div class="bg"></div>
+  <div class="stars"></div>
+
+  <div class="container">
+
+    <!-- En-tête -->
+    <header>
+      <div class="logo">Sky<span>View</span></div>
+      <div class="date-now" id="dateNow"></div>
+    </header>
+
+    <!-- Notice clé API -->
+    <div class="api-notice">
+      ⚙️ <strong>Configuration requise :</strong> Remplace <code>VOTRE_CLE_API</code> dans <code>app.js</code> par ta clé gratuite sur
+      <a href="https://openweathermap.org/api" target="_blank">openweathermap.org</a>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="search-zone">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Rechercher une ville... (ex: Paris, Londres, Tokyo)" />
+        <button onclick="rechercherMeteo()">🔍 Rechercher</button>
+      </div>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div class="error" id="errorMsg"></div>
+
+    <!-- Chargement -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Chargement des données météo...</p>
+    </div>
+
+    <!-- Écran de bienvenue -->
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">🌤️</div>
+      <h2>Quelle météo aujourd'hui ?</h2>
+      <p>Tape le nom d'une ville pour voir la météo en temps réel</p>
+    </div>
+
+    <!-- Carte météo principale -->
+    <div class="main-card" id="mainCard">
+      <div class="weather-top">
+        <div>
+          <div class="city-name" id="cityName">—</div>
+          <div class="country" id="countryName">—</div>
+          <div class="temp-big" id="tempBig">—<sup>°C</sup></div>
+          <div class="description" id="description">—</div>
+          <div class="feels-like" id="feelsLike">—</div>
+        </div>
+        <div class="weather-icon-big" id="iconBig">🌤️</div>
+      </div>
+
+      <!-- Statistiques -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-label">Humidité</div>
+          <div class="stat-value" id="humidity">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💨</div>
+          <div class="stat-label">Vent</div>
+          <div class="stat-value" id="wind">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-label">Visibilité</div>
+          <div class="stat-value" id="visibility">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-label">Pression</div>
+          <div class="stat-value" id="pressure">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prévisions 5 jours -->
+    <div class="forecast-section" id="forecastSection">
+      <p class="section-title">📅 Prévisions sur 5 jours</p>
+      <div class="forecast-grid" id="forecastGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- Lien vers le fichier JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
